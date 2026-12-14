@@ -25,7 +25,7 @@ git branch
 git switch -c branch-name
 git push
 git pull
-
+git reset
 ## Learning Outcome
 Learned the fundamentals of Git version control and GitHub repository management, including creating repositories, tracking changes, committing files, and working with branches.
 
