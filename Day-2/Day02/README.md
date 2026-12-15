@@ -1,118 +1,36 @@
-# Day 02 – Customer Transaction Management System
+# Day 02 - Customer Transaction Management System
 
-**B. Himesh Reddy** | Backend Engineering | 15 December 2026
+B. Himesh Reddy | Backend Engineering | 15-12-2026
 
-## About the Project
+This Java 21 console app starts empty. Enter your own customers and transactions in the Run console. The app calculates totals from the entries in the current session. All records are cleared when you exit.
 
-As part of Day 2 of my Backend Engineering training, I built a Customer Transaction Management System using Java 21.
+## Run the app
 
-The idea behind this project was to practice Java concepts by building something that works like a small customer transaction application. It allows users to register customers, record credit and debit transactions, search transaction records, and view transaction summaries.
+Open [pom.xml](customer-transaction-app/pom.xml) in IntelliJ IDEA, choose JDK 21 and run [Main.java](customer-transaction-app/src/main/java/com/training/Main.java).
 
-All records are stored in memory using Java collections. This means the data is available while the application is running but is cleared when the application exits.
+From the Maven project folder, you can also run these commands.
 
-## Features
-
-- **Customer Registration:** Register new customers and maintain their details.
-- **Credit Transactions:** Add money to a customer's transaction history.
-- **Debit Transactions:** Record money being deducted from a customer's balance.
-- **Transaction Management:** Keep track of customer transactions.
-- **Transaction Search:** Search and retrieve transaction records.
-- **Customer Reports:** View transaction summaries and totals for individual customers.
-- **Input Validation:** Handle invalid inputs and transaction details.
-- **Exception Handling:** Handle situations such as duplicate customers, missing customers and invalid transactions.
-
-## Technologies Used
-
-- Java 21
-- Maven
-- JUnit 5
-- Git and GitHub
-- GitHub Actions
-
-## Project Structure
-
-```text
-Day02/
-├── README.md
-├── LEARNING.md
-├── run.cmd
-└── customer-transaction-app/
-    ├── pom.xml
-    └── src/
-        ├── main/java/com/training/
-        │   ├── Main.java
-        │   ├── console/
-        │   ├── model/
-        │   ├── repository/
-        │   ├── service/
-        │   ├── exception/
-        │   └── util/
-        └── test/java/com/training/
-```
-
-## How to Run
-
-### Prerequisites
-
-Make sure you have:
-- JDK 21 installed
-- Maven installed
-- IntelliJ IDEA or another Java IDE (optional)
-
-### Option 1: Using IntelliJ IDEA
-
-1. Open the `customer-transaction-app` folder in IntelliJ IDEA.
-2. Make sure the project SDK is set to JDK 21.
-3. Allow Maven to load the project dependencies.
-4. Open `Main.java`.
-5. Run the application.
-
-### Option 2: Using Terminal
-
-From the repository root, execute:
-
-```bash
-cd Day-2/Day02/customer-transaction-app
+```powershell
 mvn clean verify
 java -jar target/customer-transaction-app-1.0.0-SNAPSHOT.jar
 ```
 
-## Testing
+## Using the menu
 
-I added JUnit tests to check the main application functionality, including customer operations, transaction processing, reporting and console interactions.
+1. Register a customer with a unique positive ID and a name.
+2. List the customers registered so far.
+3. Enter a registered customer ID, a unique positive transaction ID, the date (`YYYY-MM-DD`), `CREDIT` or `DEBIT`, and the amount. Use today or an earlier date and a positive amount with at most two decimal places.
+4. Enter a customer ID to see that customer's transactions and totals.
+5. View totals for all customers.
 
-**Test results:** All 68 JUnit tests passed locally.
+Choose `0` to exit. For interactive input, run `Main.java`. The values in the JUnit tests are only used during testing.
 
-The project also includes a GitHub Actions workflow to automate the Maven build and testing process.
+## How it works
 
-[View GitHub Actions](https://github.com/himesh-tech/Backend-Engineering-Training/actions)
+`Main` reads the input. `Ledger` keeps customers in a `HashMap` and transactions in an `ArrayList`. A stream filters the list by customer ID.
 
-## What I Learned
+`Credit` and `Debit` extend `Transaction`. Both store a positive amount. When the `Summary` record is built, `signedAmount()` returns a positive value for a credit and a negative value for a debit.
 
-Working on this project helped me understand how different parts of a Java application work together.
+## Tests
 
-Some of the concepts I practised:
-
-- Organizing code using packages and separate classes.
-- Applying object-oriented programming concepts.
-- Separating application logic using model, repository and service layers.
-- Using Java collections to manage data in memory.
-- Validating user input and handling exceptions.
-- Writing unit tests using JUnit.
-- Building and verifying a Java application using Maven.
-- Automating builds through GitHub Actions.
-
-One important takeaway was understanding why separating business logic from the console interface makes an application easier to maintain and test.
-
-## Future Improvements
-
-Some improvements I would like to explore in future versions:
-
-- Store customer and transaction records in a database such as MySQL.
-- Add persistent storage so records remain available after restarting the application.
-- Develop REST APIs using Spring Boot.
-- Add user authentication and authorization.
-
-## Author
-
-**B. Himesh Reddy**
+All 46 JUnit tests passed in the local `mvn clean verify` build. Run `mvn test` to check IDs, amounts, dates, input errors and summary calculations.
