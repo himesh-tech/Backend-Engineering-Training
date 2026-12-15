@@ -1,11 +1,10 @@
+
 package com.training;
-
-import org.junit.jupiter.api.Test;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
 
 class SummaryTest {
     private final LocalDate today = LocalDate.now();
@@ -35,7 +34,7 @@ class SummaryTest {
     @Test
     void matchesTheFourTransactionExample() {
         Ledger ledger = new Ledger();
-        ledger.register(101, "Ana");
+        ledger.register(101, "Ana", "ana@gmail.com", "9876543210");
         ledger.record(101, 1, today, "CREDIT", new BigDecimal("5000"));
         ledger.record(101, 2, today, "DEBIT", new BigDecimal("1200"));
         ledger.record(101, 3, today, "CREDIT", new BigDecimal("3000"));
@@ -52,7 +51,7 @@ class SummaryTest {
     @Test
     void usesExactDecimalsAndAllowsANegativeNet() {
         Ledger ledger = new Ledger();
-        ledger.register(101, "Ana");
+        ledger.register(101, "Ana", "ana@gmail.com", "9876543210");
         ledger.record(101, 1, today, "CREDIT", new BigDecimal("0.10"));
         ledger.record(101, 2, today, "CREDIT", new BigDecimal("0.20"));
         ledger.record(101, 3, today, "DEBIT", new BigDecimal("0.55"));

@@ -1,17 +1,19 @@
+
 package com.training;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.NullAndEmptySource;
 import org.junit.jupiter.params.provider.NullSource;
 import org.junit.jupiter.params.provider.ValueSource;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class LedgerTest {
     private Ledger ledger;
@@ -20,7 +22,7 @@ class LedgerTest {
     @BeforeEach
     void setUp() {
         ledger = new Ledger();
-        ledger.register(101, "Ana");
+        ledger.register(101, "Ana", "ana@gmail.com", "9876543210");
     }
 
     @Test
@@ -28,13 +30,16 @@ class LedgerTest {
         Customer customer = ledger.findCustomer(101).orElseThrow();
         assertEquals(101, customer.getId());
         assertEquals("Ana", customer.getName());
+        assertEquals("ana@gmail.com", customer.getEmail());
+        assertEquals("9876543210", customer.getPhoneNumber());
         assertEquals(List.of(customer), ledger.getCustomers());
         assertTrue(ledger.findCustomer(999).isEmpty());
     }
 
     @Test
     void duplicateIdKeepsOriginalCustomer() {
-        assertThrows(IllegalArgumentException.class, () -> ledger.register(101, "Other"));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.register(101, "Other", "other@gmail.com", "9876543211"));
         assertEquals("Ana", ledger.requireCustomer(101).getName());
         assertEquals(1, ledger.getCustomers().size());
     }
@@ -42,7 +47,8 @@ class LedgerTest {
     @ParameterizedTest
     @ValueSource(ints = {0, -1})
     void rejectsInvalidCustomerId(int id) {
-        assertThrows(IllegalArgumentException.class, () -> ledger.register(id, "Sam"));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.register(id, "Sam", "sam@gmail.com", "9876543210"));
         assertTrue(ledger.findCustomer(id).isEmpty());
     }
 
@@ -50,7 +56,26 @@ class LedgerTest {
     @NullAndEmptySource
     @ValueSource(strings = {"   ", "\t"})
     void rejectsMissingName(String name) {
-        assertThrows(IllegalArgumentException.class, () -> ledger.register(102, name));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.register(102, name, "sam@gmail.com", "9876543210"));
+        assertTrue(ledger.findCustomer(102).isEmpty());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   ", "\t"})
+    void rejectsMissingEmail(String email) {
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.register(102, "Sam", email, "9876543210"));
+        assertTrue(ledger.findCustomer(102).isEmpty());
+    }
+
+    @ParameterizedTest
+    @NullAndEmptySource
+    @ValueSource(strings = {"   ", "\t"})
+    void rejectsMissingPhoneNumber(String phoneNumber) {
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.register(102, "Sam", "sam@gmail.com", phoneNumber));
         assertTrue(ledger.findCustomer(102).isEmpty());
     }
 
@@ -58,7 +83,8 @@ class LedgerTest {
     void existingCustomerCanHaveNoHistory() {
         assertTrue(ledger.history(101).isEmpty());
         assertThrows(IllegalArgumentException.class, () -> ledger.history(999));
-        assertThrows(IllegalArgumentException.class, () -> ledger.record(999, 18, today, "CREDIT", BigDecimal.ONE));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.record(999, 18, today, "CREDIT", BigDecimal.ONE));
         assertEquals(0, ledger.summary().count());
     }
 
@@ -68,7 +94,8 @@ class LedgerTest {
     void invalidAmountDoesNotChangeHistory(String value) {
         ledger.record(101, 37, today, "CREDIT", BigDecimal.TEN);
         BigDecimal amount = value == null ? null : new BigDecimal(value);
-        assertThrows(IllegalArgumentException.class, () -> ledger.record(101, 38, today, "DEBIT", amount));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.record(101, 38, today, "DEBIT", amount));
         assertEquals(1, ledger.history(101).size());
         assertEquals(new BigDecimal("10.00"), ledger.summary().net());
     }
@@ -77,13 +104,14 @@ class LedgerTest {
     @NullAndEmptySource
     @ValueSource(strings = {"refund", "cash"})
     void rejectsUnknownType(String type) {
-        assertThrows(IllegalArgumentException.class, () -> ledger.record(101, 81, today, type, BigDecimal.ONE));
+        assertThrows(IllegalArgumentException.class,
+                () -> ledger.record(101, 81, today, type, BigDecimal.ONE));
         assertEquals(0, ledger.summary().count());
     }
 
     @Test
     void historyKeepsOnlyThisCustomersTransactionsInEntryOrder() {
-        ledger.register(102, "Sam");
+        ledger.register(102, "Sam", "sam@gmail.com", "9876543211");
         ledger.record(101, 1, today, "credit", new BigDecimal("5000"));
         ledger.record(102, 2, today, "credit", new BigDecimal("3000"));
         ledger.record(101, 3, today, "debit", new BigDecimal("1200"));
@@ -95,7 +123,8 @@ class LedgerTest {
         assertEquals(new BigDecimal("3800.00"), Summary.from(history).net());
         assertEquals(new BigDecimal("6800.00"), ledger.summary().net());
         assertThrows(UnsupportedOperationException.class, history::clear);
-        assertThrows(UnsupportedOperationException.class, () -> ledger.getCustomers().clear());
+        assertThrows(UnsupportedOperationException.class,
+                () -> ledger.getCustomers().clear());
     }
 
     @Test
@@ -111,7 +140,7 @@ class LedgerTest {
 
     @Test
     void duplicateTransactionIdAcrossCustomersCannotChangeEitherHistory() {
-        ledger.register(102, "Sam");
+        ledger.register(102, "Sam", "sam@gmail.com", "9876543211");
         ledger.record(101, 72, today, "CREDIT", BigDecimal.TEN);
         assertThrows(IllegalArgumentException.class,
                 () -> ledger.record(102, 72, today, "DEBIT", BigDecimal.ONE));
@@ -139,3 +168,4 @@ class LedgerTest {
         assertEquals(1, ledger.summary().count());
     }
 }
+

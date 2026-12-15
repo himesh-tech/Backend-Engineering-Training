@@ -1,3 +1,4 @@
+
 package com.training;
 
 import java.io.PrintStream;
@@ -76,8 +77,13 @@ public class Main {
 
     private void registerCustomer() {
         int id = readId("Customer ID");
-        ledger.register(id, read("Name"));
-        out.println("Customer " + id + " registered.");
+        String name = read("Name");
+        String email = read("Email ID");
+        String phoneNumber = read("Phone Number");
+
+        ledger.register(id, name, email, phoneNumber);
+
+        out.println("Customer " + id + " registered successfully!");
     }
 
     private void listCustomers() {

@@ -1,3 +1,4 @@
+
 package com.training;
 
 import java.math.BigDecimal;
@@ -15,11 +16,11 @@ public class Ledger {
     private final List<Transaction> transactions = new ArrayList<>();
     private final Set<Integer> transactionIds = new HashSet<>();
 
-    public void register(int id, String name) {
+    public void register(int id, String name, String email, String phoneNumber) {
         if (customers.containsKey(id)) {
             throw new IllegalArgumentException("Customer ID " + id + " already exists.");
         }
-        customers.put(id, new Customer(id, name));
+        customers.put(id, new Customer(id, name, email, phoneNumber));
     }
 
     public List<Customer> getCustomers() {
