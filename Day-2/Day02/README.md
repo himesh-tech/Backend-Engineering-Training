@@ -1,6 +1,6 @@
 # Customer Transaction Management System
 
-**Lakshman Kumar Reddy** · Backend Engineering · Day 02 · 15-12-2026 · Branch `day-2`
+**Himesh Reddy** · Backend Engineering · Day 02 · 15-12-2026 · Branch `day-2`
 
 Register customers, record credits and debits, search a session's history and calculate summaries in a Java 21 terminal application. All records live in memory. Exiting clears the session. No payments are processed. Use fictional data for training.
 
