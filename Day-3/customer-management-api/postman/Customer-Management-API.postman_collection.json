@@ -10,30 +10,47 @@
       "request": {
         "method": "POST",
         "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Himesh\",\n  \"email\": \"himesh@example.com\"\n}", "options": {"raw": {"language": "json"}}},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Himesh\",\n  \"email\": \"himesh@example.com\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
         "url": {"raw": "http://localhost:8080/api/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers"]}
       }
     },
     {
       "name": "Get all customers",
-      "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers"]}
+      "request": {
+        "method": "GET",
+        "url": {"raw": "http://localhost:8080/api/customers", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers"]}
+      }
     },
     {
       "name": "Get customer by ID",
-      "request": {"method": "GET", "url": {"raw": "http://localhost:8080/api/customers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers", "1"]}
+      "request": {
+        "method": "GET",
+        "url": {"raw": "http://localhost:8080/api/customers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers", "1"]}
+      }
     },
     {
       "name": "Update customer",
       "request": {
         "method": "PUT",
         "header": [{"key": "Content-Type", "value": "application/json"}],
-        "body": {"mode": "raw", "raw": "{\n  \"name\": \"Updated Himesh\",\n  \"email\": \"updated@example.com\"\n}", "options": {"raw": {"language": "json"}}},
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Himesh\",\n  \"email\": \"updated@example.com\"\n}",
+          "options": {"raw": {"language": "json"}}
+        },
         "url": {"raw": "http://localhost:8080/api/customers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers", "1"]}
       }
     },
     {
       "name": "Delete customer",
-      "request": {"method": "DELETE", "url": {"raw": "http://localhost:8080/api/customers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers", "1"]}
+      "request": {
+        "method": "DELETE",
+        "url": {"raw": "http://localhost:8080/api/customers/1", "protocol": "http", "host": ["localhost"], "port": "8080", "path": ["api", "customers", "1"]}
+      }
     }
   ]
 }
