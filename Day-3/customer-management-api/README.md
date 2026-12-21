@@ -81,7 +81,9 @@ The application runs on:
 
 I used Swagger UI to test the endpoints.
 
-Open: [Swagger UI](http://localhost:8080/swagger-ui/index.html)
+Open:
+
+[http://localhost:8080/swagger-ui/index.html](http://localhost:8080/swagger-ui/index.html)
 
 I tested the following operations:
 
