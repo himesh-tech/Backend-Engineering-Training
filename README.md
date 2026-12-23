@@ -27,6 +27,16 @@ A hands-on learning journey focused on Java, Git, backend development, REST APIs
 
 **Day 3 project:** [Customer Management API](Day-3/customer-management-api/)
 
+### Day 4 – Customer Management API: Validation, Search and Pagination
+- Added request validation using Jakarta Bean Validation.
+- Worked with `@Valid` and global exception handling.
+- Standardised API success and error responses.
+- Implemented customer search and pagination.
+- Practised appropriate HTTP status codes.
+- Prepared API requests for testing using Postman.
+
+**Day 4 project:** [Customer Management API](Day-4/customer-management-api/)
+
 ## Author
 
 **Himesh Reddy**
