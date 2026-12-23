@@ -1,4 +1,3 @@
-
 package com.example.customermanagement.service;
 
 import java.util.List;
@@ -22,9 +21,8 @@ public class CustomerService {
     }
 
     public CustomerResponse create(CustomerRequest request) {
-        return toResponse(customerRepository.save(
-                new Customer(null, request.name(), request.email())
-        ));
+        Customer customer = new Customer(null, request.name(), request.email());
+        return toResponse(customerRepository.save(customer));
     }
 
     public List<CustomerResponse> findAll() {
@@ -36,35 +34,30 @@ public class CustomerService {
 
     public CustomerResponse findById(Long id) {
         Customer customer = customerRepository.findById(id)
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND, "Customer not found"
-                        )
-                );
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Customer not found"));
 
         return toResponse(customer);
     }
 
     public CustomerResponse update(Long id, CustomerRequest request) {
-        Customer updated = customerRepository.update(
-                        id,
-                        new Customer(id, request.name(), request.email())
-                )
-                .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND, "Customer not found"
-                        )
-                );
+        Customer existing = customerRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Customer not found"));
 
-        return toResponse(updated);
+        existing.setName(request.name());
+        existing.setEmail(request.email());
+
+        return toResponse(customerRepository.save(existing));
     }
 
     public void delete(Long id) {
-        if (!customerRepository.deleteById(id)) {
+        if (!customerRepository.existsById(id)) {
             throw new ResponseStatusException(
-                    HttpStatus.NOT_FOUND, "Customer not found"
-            );
+                    HttpStatus.NOT_FOUND, "Customer not found");
         }
+
+        customerRepository.deleteById(id);
     }
 
     private CustomerResponse toResponse(Customer customer) {

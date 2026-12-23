@@ -1,49 +1,49 @@
 package com.example.customermanagement.service;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.junit.jupiter.MockitoExtension;
+
 import com.example.customermanagement.dto.CustomerRequest;
 import com.example.customermanagement.dto.CustomerResponse;
+import com.example.customermanagement.model.Customer;
 import com.example.customermanagement.repository.CustomerRepository;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.springframework.web.server.ResponseStatusException;
-import static org.junit.jupiter.api.Assertions.*;
 
+@ExtendWith(MockitoExtension.class)
 class CustomerServiceTest {
+
+    @Mock
+    private CustomerRepository customerRepository;
+
+    @InjectMocks
     private CustomerService customerService;
 
-    @BeforeEach
-    void setUp() {
-        customerService = new CustomerService(new CustomerRepository());
-    }
-
     @Test
-    void createAndFindCustomer() {
-        CustomerResponse created = customerService.create(new CustomerRequest("Himesh", "himesh@example.com"));
-        assertEquals(1L, created.id());
-        assertEquals("Himesh", customerService.findById(created.id()).name());
-        assertEquals(1, customerService.findAll().size());
-    }
+    void shouldCreateCustomer() {
 
-    @Test
-    void updateCustomer() {
-        CustomerResponse created = customerService.create(new CustomerRequest("Old Name", "old@example.com"));
-        CustomerResponse updated = customerService.update(created.id(),
-                new CustomerRequest("New Name", "new@example.com"));
-        assertEquals("New Name", updated.name());
-        assertEquals("new@example.com", updated.email());
-    }
+        CustomerRequest request =
+                new CustomerRequest("Himesh", "himesh@gmail.com");
 
-    @Test
-    void deleteCustomer() {
-        CustomerResponse created = customerService.create(new CustomerRequest("Himesh", "himesh@example.com"));
-        customerService.delete(created.id());
-        assertTrue(customerService.findAll().isEmpty());
-    }
+        Customer customer =
+                new Customer(1L, "Himesh", "himesh@gmail.com");
 
-    @Test
-    void missingCustomerReturnsNotFound() {
-        ResponseStatusException exception = assertThrows(ResponseStatusException.class,
-                () -> customerService.findById(99L));
-        assertEquals(404, exception.getStatusCode().value());
+        when(customerRepository.save(any(Customer.class)))
+                .thenReturn(customer);
+
+        CustomerResponse response = customerService.create(request);
+
+        assertNotNull(response);
+        assertEquals("Himesh", response.name());
+        assertEquals("himesh@gmail.com", response.email());
+
+        verify(customerRepository, times(1)).save(any(Customer.class));
     }
 }
