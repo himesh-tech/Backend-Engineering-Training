@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Customer Management API - Day 5",
+    "description": "Customer CRUD and name search requests for the Day 5 practical.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" }
+  ],
+  "item": [
+    {
+      "name": "Search customers by name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/customers/search?name=him",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "customers", "search"],
+          "query": [{ "key": "name", "value": "him" }]
+        }
+      }
+    },
+    {
+      "name": "Search with no matches",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/customers/search?name=unknown",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "customers", "search"],
+          "query": [{ "key": "name", "value": "unknown" }]
+        }
+      }
+    },
+    {
+      "name": "Search with blank name",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{baseUrl}}/api/customers/search?name=%20%20",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "customers", "search"],
+          "query": [{ "key": "name", "value": "  " }]
+        }
+      }
+    },
+    {
+      "name": "Get all customers",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/customers"
+      }
+    }
+  ]
+}

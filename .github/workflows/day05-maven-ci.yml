@@ -1,0 +1,36 @@
+name: Day 5 Maven Tests
+
+on:
+  push:
+    branches:
+      - main
+      - day-05-junit-mockito-search
+    paths:
+      - 'Day-5/**'
+      - '.github/workflows/day05-maven-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'Day-5/**'
+      - '.github/workflows/day05-maven-ci.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: Day-5/customer-management-api
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run Maven verification
+        run: mvn --batch-mode --no-transfer-progress clean verify
