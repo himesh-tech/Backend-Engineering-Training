@@ -15,30 +15,22 @@ The Day 5 practical adds customer name search and automated tests around the ser
 | CustomerControllerTest | Search endpoint with matches | HTTP 200 and expected JSON |
 | CustomerControllerTest | Search endpoint without matches | HTTP 200 and empty JSON array |
 
-## Run locally
+## Local execution evidence
 
-From the project directory:
-
-```bash
-mvn clean verify
-```
-
-## Execution evidence
-
-Fill this section after running the tests on your machine. Do not record a passing result until Maven reports BUILD SUCCESS.
-
-- Date:
-- Java version:
-- Maven version:
-- Tests run:
-- Failures:
-- Errors:
-- Skipped:
-- Build result:
-- Commit:
-- Pull Request:
-- CI workflow:
+- Date: 24 December 2026
+- Java version: Oracle JDK 21.0.13.1
+- Maven version: Not recorded in the terminal output
+- Tests run: 6
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build command: `mvn clean verify`
+- Build result: BUILD SUCCESS
+- Pull Request: [Day 5 practical PR #5](https://github.com/himesh-tech/Backend-Engineering-Training/pull/5)
+- CI workflow: [Day 5 Maven Tests](https://github.com/himesh-tech/Backend-Engineering-Training/actions/workflows/day05-maven-ci.yml)
 
 ## Notes
 
 Service tests use Mockito to replace the repository dependency. The controller tests use MockMvc with the Spring MVC test slice and a mocked service, so they do not require a running MySQL server.
+
+The local test run completed all six tests successfully. The output also displayed a Mockito dynamic Java-agent warning; it did not cause any test failures.
