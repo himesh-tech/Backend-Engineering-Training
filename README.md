@@ -43,6 +43,17 @@ A hands-on learning journey focused on Java, Git, backend development, REST APIs
 
 **Day 5 project:** [Customer Management API – Testing Practical](Day-5/customer-management-api/)
 
+### Day 6 – PostgreSQL and SQL Practice
+- PostgreSQL fundamentals and relational database concepts
+- Creating tables and inserting records
+- Filtering and joining data across multiple tables
+- Aggregate functions and grouping
+- Using `WHERE` and `HAVING`
+- Subqueries and database constraints
+- Practical queries using a banking database
+
+**Practice files:** [Day-6](Day-6/)
+
 ## Author
 
 **Himesh Reddy**
