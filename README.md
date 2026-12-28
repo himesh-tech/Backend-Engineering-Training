@@ -44,15 +44,17 @@ A hands-on learning journey focused on Java, Git, backend development, REST APIs
 **Day 5 project:** [Customer Management API – Testing Practical](Day-5/customer-management-api/)
 
 ### Day 6 – PostgreSQL and SQL Practice
-- PostgreSQL fundamentals and relational database concepts
-- Creating tables and inserting records
-- Filtering and joining data across multiple tables
-- Aggregate functions and grouping
-- Using `WHERE` and `HAVING`
-- Subqueries and database constraints
-- Practical queries using a banking database
+- Practised PostgreSQL fundamentals and relational database concepts.
+- Created tables and inserted records into a banking database.
+- Retrieved and filtered records using SQL queries and `WHERE`.
+- Combined data from multiple tables using `INNER JOIN`.
+- Used aggregate functions such as `COUNT`, `SUM`, and `AVG`.
+- Grouped records using `GROUP BY` and filtered grouped results using `HAVING`.
+- Practised subqueries and database constraints.
+- Wrote practical queries to explore customers, accounts, transactions, and account balances.
 
-**Practice files:** [Day-6](Day-6/)
+**Day 6 details:** [PostgreSQL and SQL Practice](Day-6/README.md)  
+**SQL practice files:** [Day-6 folder](Day-6/)
 
 ## Author
 
